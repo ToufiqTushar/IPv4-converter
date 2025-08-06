@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon IP Visualizer | IPv4 Converter & Network Simulator</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glass-container">
+    <header class="app-header">
+      <h1><span class="neon-text">NEON</span> IP VISUALIZER</h1>
+      <p class="subtitle">Interactive IPv4 Converter & Network Simulator</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="converter">
+        <i class="icon">🔢</i> Converter
+      </button>
+      <button class="tab-btn" data-tab="visualizer">
+        <i class="icon">👁️</i> Bit Visualizer
+      </button>
+      <button class="tab-btn" data-tab="network">
+        <i class="icon">🌐</i> Network Sim
+      </button>
+      <button class="tab-btn" data-tab="ipv4">
+        <i class="icon">🔄</i> IPv4 Tools
+      </button>
+    </div>
+
+    <!-- Converter Tab -->
+    <div id="converter" class="tab-content active">
+      <div class="converter-grid">
+        <div class="input-panel glass-panel">
+          <h3><span class="neon-accent">IP</span> CONVERSION</h3>
+          <div class="input-group">
+            <label for="decimalIP">Decimal IP Address:</label>
+            <input type="text" id="decimalIP" class="glow-input" placeholder="e.g. 192.168.1.1">
+            <div id="decFeedback" class="feedback"></div>
+          </div>
+          
+          <div class="input-group">
+            <label for="binaryIP">Binary IP Address:</label>
+            <input type="text" id="binaryIP" class="glow-input" placeholder="e.g. 11000000.10101000.00000001.00000001">
+            <div id="binFeedback" class="feedback"></div>
+          </div>
+          
+          <button id="convertBtn" class="neon-button" disabled>
+            <span class="neon-button-text">CONVERT ↔</span>
+          </button>
+        </div>
+        
+        <div class="result-panel glass-panel">
+          <h3><span class="neon-accent">CONVERSION</span> RESULTS</h3>
+          <div class="result">
+            <div class="result-row">
+              <span class="result-label">Decimal:</span>
+              <span class="result-value" id="convertedDecimal">-</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">Binary:</span>
+              <span class="result-value" id="convertedBinary">-</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">IP Class:</span>
+              <span class="result-value" id="ipClass">-</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">Subnet Mask:</span>
+              <span class="result-value" id="subnetMask">-</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">Hosts per Subnet:</span>
+              <span class="result-value" id="hostsCount">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="history-panel glass-panel">
+        <h3><span class="neon-accent">CONVERSION</span> HISTORY</h3>
+        <div id="historyLog" class="history-log"></div>
+      </div>
+    </div>
+
+    <!-- Enhanced Visualizer Tab -->
+    <div id="visualizer" class="tab-content">
+      <div class="visualizer-grid">
+        <div class="control-panel glass-panel">
+          <h3><span class="neon-accent">VISUALIZATION</span> CONTROLS</h3>
+          <div class="conversion-type-selector">
+            <button id="decToBinBtn" class="visualizer-btn active">Decimal → Binary</button>
+            <button id="binToDecBtn" class="visualizer-btn">Binary → Decimal</button>
+          </div>
+          
+          <div class="input-group">
+            <label for="visInputValue">Input Value</label>
+            <input type="text" id="visInputValue" class="glow-input" placeholder="Enter IP address">
+            <div id="visFeedback" class="feedback"></div>
+          </div>
+          
+          <div class="speed-control">
+            <label for="animationSpeed">Animation Speed</label>
+            <input type="range" id="animationSpeed" min="50" max="1000" value="500">
+            <span id="speedValue">Normal</span>
+          </div>
+        </div>
+
+        <div class="animation-panel glass-panel">
+          <h3><span class="neon-accent">LIVE</span> CONVERSION</h3>
+          <div class="visualization-container" id="visualizationContainer">
+            <div class="placeholder-message">
+              <p>Select conversion type and enter an IP address to begin visualization</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="steps-panel glass-panel">
+          <h3><span class="neon-accent">STEP-BY-STEP</span> EXPLANATION</h3>
+          <div class="steps-container" id="conversionSteps">
+            <div class="placeholder-message">
+              <p>Conversion steps will appear here as the visualization progresses</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Enhanced Network Simulator Tab -->
+    <div id="network" class="tab-content">
+      <div class="network-simulator">
+        <div class="device-panel glass-panel sender-panel">
+          <h3><span class="neon-accent">SENDER</span> DEVICE</h3>
+          <div class="input-group">
+            <label for="senderIP">IP Address</label>
+            <input type="text" id="senderIP" class="glow-input" value="192.168.1.1">
+          </div>
+          <div class="input-group">
+            <label for="messageToSend">Message</label>
+            <textarea id="messageToSend" class="glow-input" rows="3" placeholder="Type your message here..."></textarea>
+          </div>
+          <div class="packet-options">
+            <label>Packet Size:</label>
+            <select id="packetSize">
+              <option value="small">Small (64 bytes)</option>
+              <option value="medium" selected>Medium (512 bytes)</option>
+              <option value="large">Large (1500 bytes)</option>
+            </select>
+          </div>
+          <button id="sendMessageBtn" class="neon-button">
+            <span class="neon-button-text">SEND MESSAGE</span>
+          </button>
+        </div>
+
+        <div class="network-visualization">
+          <div class="network-topology">
+            <div class="network-node sender-node">
+              <div class="node-icon">💻</div>
+              <div class="node-ip" id="senderNodeIP">192.168.1.1</div>
+            </div>
+            
+            <div class="network-path">
+              <div class="router-icon">🔄</div>
+              <div class="router-label">Router 1</div>
+              
+              <div class="packet-container" id="packetContainer">
+                <!-- Packets will be animated here -->
+              </div>
+              
+              <div class="router-icon">🔄</div>
+              <div class="router-label">Router 2</div>
+            </div>
+            
+            <div class="network-node receiver-node">
+              <div class="node-icon">🖥️</div>
+              <div class="node-ip" id="receiverNodeIP">192.168.1.2</div>
+            </div>
+          </div>
+
+          <div class="packet-inspector glass-panel">
+            <h3><span class="neon-accent">PACKET</span> INSPECTION</h3>
+            <div class="packet-tabs">
+              <button class="packet-tab active" data-tab="packetStructure">Structure</button>
+              <button class="packet-tab" data-tab="packetJourney">Journey</button>
+            </div>
+            
+            <div class="packet-tab-content active" id="packetStructure">
+              <div class="packet-layers">
+                <div class="packet-layer application">
+                  <div class="layer-header">Application Layer</div>
+                  <div class="layer-content" id="appLayerContent">-</div>
+                </div>
+                <div class="packet-layer transport">
+                  <div class="layer-header">Transport Layer</div>
+                  <div class="layer-content" id="transportLayerContent">-</div>
+                </div>
+                <div class="packet-layer network">
+                  <div class="layer-header">Network Layer</div>
+                  <div class="layer-content" id="networkLayerContent">-</div>
+                </div>
+                <div class="packet-layer link">
+                  <div class="layer-header">Link Layer</div>
+                  <div class="layer-content" id="linkLayerContent">-</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="packet-tab-content" id="packetJourney">
+              <div class="journey-log" id="journeyLog">
+                <div class="log-entry">Waiting for packet transmission...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="device-panel glass-panel receiver-panel">
+          <h3><span class="neon-accent">RECEIVER</span> DEVICE</h3>
+          <div class="input-group">
+            <label for="receiverIP">IP Address</label>
+            <input type="text" id="receiverIP" class="glow-input" value="192.168.1.2">
+          </div>
+          <div class="received-message-container">
+            <label>Received Message</label>
+            <div class="received-message" id="receivedMessage">
+              <div class="message-placeholder">No messages received yet</div>
+            </div>
+          </div>
+          <div class="reassembly-status">
+            <label>Packet Reassembly:</label>
+            <div class="progress-bar">
+              <div class="progress" id="reassemblyProgress" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IPv4 Tools Tab -->
+    <div id="ipv4" class="tab-content">
+      <div class="ipv4-tools-grid">
+        <div class="tool-card glass-panel subnet-card">
+          <h3><span class="neon-accent">SUBNET</span> CALCULATOR</h3>
+          <div class="input-group">
+            <label for="cidrInput">IP Address/CIDR</label>
+            <input type="text" id="cidrInput" class="glow-input" placeholder="192.168.1.0/24">
+          </div>
+          <button id="calculateSubnet" class="neon-button">
+            <span class="neon-button-text">CALCULATE</span>
+          </button>
+          <div class="subnet-results">
+            <div class="result-row">
+              <span class="result-label">Network Address:</span>
+              <span class="result-value" id="networkAddress">-</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">Broadcast Address:</span>
+              <span class="result-value" id="broadcastAddress">-</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">Usable Hosts:</span>
+              <span class="result-value" id="usableHosts">-</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-card glass-panel ipinfo-card">
+          <h3><span class="neon-accent">IP</span> INFORMATION</h3>
+          <div class="ip-info-display">
+            <div class="info-row">
+              <div class="info-label">IP Class:</div>
+              <div class="info-value" id="ipClassDisplay">-</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">Type:</div>
+              <div class="info-value" id="ipTypeDisplay">-</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">Subnet Mask:</div>
+              <div class="info-value" id="subnetMaskDisplay">-</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">Network Range:</div>
+              <div class="info-value" id="networkRangeDisplay">-</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-card glass-panel ipv4-card">
+          <h3><span class="neon-accent">IPv4</span> CHEAT SHEET</h3>
+          <div class="cheatsheet">
+            <div class="cheatsheet-item">
+              <div class="cs-class">Class A</div>
+              <div class="cs-range">1.0.0.0 - 126.255.255.255</div>
+            </div>
+            <div class="cheatsheet-item">
+              <div class="cs-class">Class B</div>
+              <div class="cs-range">128.0.0.0 - 191.255.255.255</div>
+            </div>
+            <div class="cheatsheet-item">
+              <div class="cs-class">Class C</div>
+              <div class="cs-range">192.0.0.0 - 223.255.255.255</div>
+            </div>
+            <div class="cheatsheet-item private">
+              <div class="cs-class">Private IPs</div>
+              <div class="cs-range">10.x.x.x, 172.16-31.x.x, 192.168.x.x</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="particles" id="particles-js"></div>
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
