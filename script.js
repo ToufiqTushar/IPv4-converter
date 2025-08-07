@@ -367,140 +367,138 @@ function initVisualizer() {
     `;
   }
 
-  function visualizeDecimalToBinary(decimalIP) {
-    visualizationContainer.innerHTML = '';
-    stepsContainer.innerHTML = '<h4>Decimal to Binary Conversion Steps:</h4>';
+function visualizeDecimalToBinary(decimalIP) {
+  visualizationContainer.innerHTML = '';
+  stepsContainer.innerHTML = '<h4>Decimal to Binary Conversion Steps:</h4>';
+  
+  const octets = decimalIP.split('.');
+  
+  octets.forEach((octet, octetIndex) => {
+    const octetDiv = document.createElement('div');
+    octetDiv.className = 'octet-visualization horizontal';
     
-    const octets = decimalIP.split('.');
+    const octetHeader = document.createElement('div');
+    octetHeader.className = 'octet-header';
+    octetHeader.textContent = `Octet ${octetIndex + 1}: ${octet}`;
+    octetDiv.appendChild(octetHeader);
     
-    octets.forEach((octet, octetIndex) => {
-      const octetDiv = document.createElement('div');
-      octetDiv.className = 'octet-visualization';
+    const bitContainer = document.createElement('div');
+    bitContainer.className = 'bit-container horizontal';
+    
+    let num = parseInt(octet, 10);
+    const step = document.createElement('div');
+    step.className = 'step';
+    step.innerHTML = `<strong>Octet ${octetIndex + 1} (${octet}):</strong> Converting decimal to binary:`;
+    stepsContainer.appendChild(step);
+    
+    for (let i = 7; i >= 0; i--) {
+      const bitRow = document.createElement('div');
+      bitRow.className = 'bit-row horizontal';
       
-      const octetHeader = document.createElement('div');
-      octetHeader.className = 'octet-header';
-      octetHeader.textContent = `Octet ${octetIndex + 1}: ${octet}`;
-      octetDiv.appendChild(octetHeader);
+      const bitValue = Math.pow(2, i);
+      const bitBox = document.createElement('div');
+      bitBox.className = 'bit-value horizontal';
       
-      const bitContainer = document.createElement('div');
-      bitContainer.className = 'bit-container';
+      const bitExplanation = document.createElement('div');
+      bitExplanation.className = 'bit-explanation horizontal';
+      bitExplanation.textContent = `2^${i}`;
       
-      let num = parseInt(octet, 10);
-      const step = document.createElement('div');
-      step.className = 'step';
-      step.innerHTML = `<strong>Octet ${octetIndex + 1} (${octet}):</strong> Converting decimal to binary:`;
-      stepsContainer.appendChild(step);
-      
-      for (let i = 7; i >= 0; i--) {
-        const bitRow = document.createElement('div');
-        bitRow.className = 'bit-row';
+      setTimeout(() => {
+        if (num >= bitValue) {
+          bitBox.textContent = '1';
+          bitBox.classList.add('active');
+          step.innerHTML += `<br>${num} >= ${bitValue} → bit ${7-i}: 1 (remainder: ${num - bitValue})`;
+          num -= bitValue;
+        } else {
+          bitBox.textContent = '0';
+          step.innerHTML += `<br>${num} < ${bitValue} → bit ${7-i}: 0`;
+        }
         
-        const bitValue = Math.pow(2, i);
-        const bitBox = document.createElement('div');
-        bitBox.className = 'bit-value';
-        
-        const bitExplanation = document.createElement('div');
-        bitExplanation.className = 'bit-explanation';
-        
-        setTimeout(() => {
-          if (num >= bitValue) {
-            bitBox.textContent = '1';
-            bitBox.classList.add('active');
-            step.innerHTML += `<br>${num} >= ${bitValue} → bit ${7-i}: 1 (remainder: ${num - bitValue})`;
-            num -= bitValue;
-          } else {
-            bitBox.textContent = '0';
-            step.innerHTML += `<br>${num} < ${bitValue} → bit ${7-i}: 0`;
-          }
-          
-          bitExplanation.textContent = `Bit ${7-i} (Value: ${bitValue})`;
-          
-          if (i === 0) {
-            const binaryResult = parseInt(octet, 10).toString(2).padStart(8, '0');
-            const resultStep = document.createElement('div');
-            resultStep.className = 'step result-step';
-            resultStep.innerHTML = `<strong>Binary for octet ${octetIndex + 1}:</strong> ${binaryResult}`;
-            stepsContainer.appendChild(resultStep);
-          }
-        }, (7 - i) * animationDuration + octetIndex * 8 * animationDuration);
-        
-        bitRow.appendChild(bitBox);
-        bitRow.appendChild(bitExplanation);
-        bitContainer.appendChild(bitRow);
-      }
+        if (i === 0) {
+          const binaryResult = parseInt(octet, 10).toString(2).padStart(8, '0');
+          const resultStep = document.createElement('div');
+          resultStep.className = 'step result-step';
+          resultStep.innerHTML = `<strong>Binary for octet ${octetIndex + 1}:</strong> ${binaryResult}`;
+          stepsContainer.appendChild(resultStep);
+        }
+      }, (7 - i) * animationDuration + octetIndex * 8 * animationDuration);
       
-      octetDiv.appendChild(bitContainer);
-      visualizationContainer.appendChild(octetDiv);
-    });
-  }
+      bitRow.appendChild(bitBox);
+      bitRow.appendChild(bitExplanation);
+      bitContainer.appendChild(bitRow);
+    }
+    
+    octetDiv.appendChild(bitContainer);
+    visualizationContainer.appendChild(octetDiv);
+  });
+}
 
-  function visualizeBinaryToDecimal(binaryIP) {
-    visualizationContainer.innerHTML = '';
-    stepsContainer.innerHTML = '<h4>Binary to Decimal Conversion Steps:</h4>';
+function visualizeBinaryToDecimal(binaryIP) {
+  visualizationContainer.innerHTML = '';
+  stepsContainer.innerHTML = '<h4>Binary to Decimal Conversion Steps:</h4>';
+  
+  const octets = binaryIP.split('.');
+  
+  octets.forEach((octet, octetIndex) => {
+    const octetDiv = document.createElement('div');
+    octetDiv.className = 'octet-visualization horizontal';
     
-    const octets = binaryIP.split('.');
+    const octetHeader = document.createElement('div');
+    octetHeader.className = 'octet-header';
+    octetHeader.textContent = `Octet ${octetIndex + 1}: ${octet}`;
+    octetDiv.appendChild(octetHeader);
     
-    octets.forEach((octet, octetIndex) => {
-      const octetDiv = document.createElement('div');
-      octetDiv.className = 'octet-visualization';
+    const bitContainer = document.createElement('div');
+    bitContainer.className = 'bit-container horizontal';
+    
+    let decimalValue = 0;
+    const step = document.createElement('div');
+    step.className = 'step';
+    step.innerHTML = `<strong>Octet ${octetIndex + 1} (${octet}):</strong> Converting binary to decimal:`;
+    stepsContainer.appendChild(step);
+    
+    for (let i = 0; i < 8; i++) {
+      const bitRow = document.createElement('div');
+      bitRow.className = 'bit-row horizontal';
       
-      const octetHeader = document.createElement('div');
-      octetHeader.className = 'octet-header';
-      octetHeader.textContent = `Octet ${octetIndex + 1}: ${octet}`;
-      octetDiv.appendChild(octetHeader);
+      const bit = octet[i];
+      const bitBox = document.createElement('div');
+      bitBox.className = 'bit-value horizontal';
+      bitBox.textContent = bit;
       
-      const bitContainer = document.createElement('div');
-      bitContainer.className = 'bit-container';
+      const power = 7 - i;
+      const bitValue = Math.pow(2, power);
+      const bitExplanation = document.createElement('div');
+      bitExplanation.className = 'bit-explanation horizontal';
+      bitExplanation.textContent = `2^${power}`;
       
-      let decimalValue = 0;
-      const step = document.createElement('div');
-      step.className = 'step';
-      step.innerHTML = `<strong>Octet ${octetIndex + 1} (${octet}):</strong> Converting binary to decimal:`;
-      stepsContainer.appendChild(step);
-      
-      for (let i = 0; i < 8; i++) {
-        const bitRow = document.createElement('div');
-        bitRow.className = 'bit-row';
+      setTimeout(() => {
+        bitBox.classList.add('highlight');
         
-        const bit = octet[i];
-        const bitBox = document.createElement('div');
-        bitBox.className = 'bit-value';
-        bitBox.textContent = bit;
+        if (bit === '1') {
+          decimalValue += bitValue;
+          step.innerHTML += `<br>Bit ${i} is 1 → adding ${bitValue} (total: ${decimalValue})`;
+        } else {
+          step.innerHTML += `<br>Bit ${i} is 0 → adding 0 (total remains ${decimalValue})`;
+        }
         
-        const power = 7 - i;
-        const bitValue = Math.pow(2, power);
-        const bitExplanation = document.createElement('div');
-        bitExplanation.className = 'bit-explanation';
-        
-        setTimeout(() => {
-          bitBox.classList.add('highlight');
-          
-          if (bit === '1') {
-            decimalValue += bitValue;
-            step.innerHTML += `<br>Bit ${i} is 1 → adding ${bitValue} (total: ${decimalValue})`;
-          } else {
-            step.innerHTML += `<br>Bit ${i} is 0 → adding 0 (total remains ${decimalValue})`;
-          }
-          
-          bitExplanation.textContent = `Bit ${i} (Value: ${bitValue})`;
-          
-          if (i === 7) {
-            const resultStep = document.createElement('div');
-            resultStep.className = 'step result-step';
-            resultStep.innerHTML = `<strong>Decimal for octet ${octetIndex + 1}:</strong> ${decimalValue}`;
-            stepsContainer.appendChild(resultStep);
-          }
-        }, i * animationDuration + octetIndex * 8 * animationDuration);
-        
-        bitRow.appendChild(bitBox);
-        bitRow.appendChild(bitExplanation);
-        bitContainer.appendChild(bitRow);
-      }
+        if (i === 7) {
+          const resultStep = document.createElement('div');
+          resultStep.className = 'step result-step';
+          resultStep.innerHTML = `<strong>Decimal for octet ${octetIndex + 1}:</strong> ${decimalValue}`;
+          stepsContainer.appendChild(resultStep);
+        }
+      }, i * animationDuration + octetIndex * 8 * animationDuration);
       
-      octetDiv.appendChild(bitContainer);
-      visualizationContainer.appendChild(octetDiv);
-    });
-  }
+      bitRow.appendChild(bitBox);
+      bitRow.appendChild(bitExplanation);
+      bitContainer.appendChild(bitRow);
+    }
+    
+    octetDiv.appendChild(bitContainer);
+    visualizationContainer.appendChild(octetDiv);
+  });
+}
 }
 
 // 3. Enhanced Network Simulator Functions

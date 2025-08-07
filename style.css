@@ -367,6 +367,35 @@ body {
 }
 
 /* Enhanced Visualizer Styles */
+/* Add these styles to your style.css */
+.octet-visualization.horizontal {
+  display: flex;
+  flex-direction: column;
+}
+
+.bit-container.horizontal {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.bit-row.horizontal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.bit-value.horizontal {
+  margin-bottom: 5px;
+}
+
+.bit-explanation.horizontal {
+  margin-left: 0;
+  text-align: center;
+  font-size: 0.8rem;
+}
 .visualizer-grid {
   display: grid;
   grid-template-columns: 1fr 2fr 1fr;
